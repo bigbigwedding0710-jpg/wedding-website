@@ -439,6 +439,7 @@ nav {
   .hero-names { font-size: 38px; }
   .tables-grid { grid-template-columns: 1fr; }
 }
+.hero img { width: 100%; max-height: 360px; object-fit: contain; border-radius: 18px; display: block; }
 </style>
 </head>
 <body>
@@ -464,6 +465,7 @@ nav {
 
 <!-- PAGE 1: DETAILS -->
 <div class="page active" id="page-details">
+  <div class="hero" id="hero"></div>
   <div class="details-hero">
     <p class="hero-names">Rainkie &amp; Thomas</p>
     <p class="hero-names-cn">吳梁聯婚</p>
@@ -636,6 +638,7 @@ function showPage(name, btn) {
 
 // ── Load seating plan from Google Sheets ──
 // ── Seating plan from Google Sheets ──
+var HERO_IMG = 'Website.png'; 
 var SHEET_ID = '17gXPaRBPSR3sHf9KqdsnDz-JXvPLVG4wHs1RJloLzEI';
 var SHEET_URL = 'https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/gviz/tq?tqx=out:json';
 var TABLE_ICONS = ['🌸','🌿','🌹','🌺','🍃','🌷','✿','🌼','🌻','🍀'];
@@ -644,6 +647,19 @@ var allGuests = [];
 var tableOrder = [];
 var fSide = 'all';
 var fGroup = 'all';
+
+function renderHero() {
+  var h = $('hero');
+  if (HERO_IMG) {
+    var img = document.createElement('img');
+    img.src = HERO_IMG;
+    img.alt = 'Save the date';
+    h.innerHTML = '';
+    h.appendChild(img);
+  } else {
+    h.innerHTML = '<div class="hero-ph">🌸 💍 🌸</div>';
+  }
+}
 
 function esc(s) {
   return String(s).replace(/[&<>"']/g, function (c) {
@@ -766,7 +782,7 @@ function renderSeating() {
     '顯示 ' + shown + ' 位 · Showing ' + shown + ' guests';
   document.getElementById('seatEmpty').style.display = shown ? 'none' : 'block';
 }
-
+renderHero();
 loadSeating();
 </script>
 
