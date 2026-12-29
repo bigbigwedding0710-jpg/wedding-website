@@ -635,20 +635,9 @@ function showPage(name, btn) {
   btn.classList.add('active');
   window.scrollTo(0, 0);
 }
+var HERO_IMG = 'Website.png';
 
-// ── Load seating plan from Google Sheets ──
-// ── Seating plan from Google Sheets ──
-var HERO_IMG = 'Website.png'; 
-var SHEET_ID = '17gXPaRBPSR3sHf9KqdsnDz-JXvPLVG4wHs1RJloLzEI';
-var SHEET_URL = 'https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/gviz/tq?tqx=out:json';
-var TABLE_ICONS = ['🌸','🌿','🌹','🌺','🍃','🌷','✿','🌼','🌻','🍀'];
-
-var allGuests = [];
-var tableOrder = [];
-var fSide = 'all';
-var fGroup = 'all';
-
-function renderHero() {
+ function renderHero() {
   var h = $('hero');
   if (HERO_IMG) {
     var img = document.createElement('img');
@@ -659,7 +648,20 @@ function renderHero() {
   } else {
     h.innerHTML = '<div class="hero-ph">🌸 💍 🌸</div>';
   }
-}
+} 
+
+renderHero();
+// ── Load seating plan from Google Sheets ──
+// ── Seating plan from Google Sheets ──
+ 
+var SHEET_ID = '17gXPaRBPSR3sHf9KqdsnDz-JXvPLVG4wHs1RJloLzEI';
+var SHEET_URL = 'https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/gviz/tq?tqx=out:json';
+var TABLE_ICONS = ['🌸','🌿','🌹','🌺','🍃','🌷','✿','🌼','🌻','🍀'];
+
+var allGuests = [];
+var tableOrder = [];
+var fSide = 'all';
+var fGroup = 'all';
 
 function esc(s) {
   return String(s).replace(/[&<>"']/g, function (c) {
@@ -782,8 +784,9 @@ function renderSeating() {
     '顯示 ' + shown + ' 位 · Showing ' + shown + ' guests';
   document.getElementById('seatEmpty').style.display = shown ? 'none' : 'block';
 }
-renderHero();
+
 loadSeating();
+
 </script>
 
 </body>
