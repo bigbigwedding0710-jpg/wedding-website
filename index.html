@@ -439,7 +439,7 @@ nav {
   .hero-names { font-size: 38px; }
   .tables-grid { grid-template-columns: 1fr; }
 }
-.hero img { width: 100%; max-height: 360px; object-fit: contain; border-radius: 18px; display: block; }
+
 </style>
 </head>
 <body>
@@ -465,7 +465,6 @@ nav {
 
 <!-- PAGE 1: DETAILS -->
 <div class="page active" id="page-details">
-  <div class="hero" id="hero"></div>
   <div class="details-hero">
     <p class="hero-names">Rainkie &amp; Thomas</p>
     <p class="hero-names-cn">吳梁聯婚</p>
@@ -635,22 +634,7 @@ function showPage(name, btn) {
   btn.classList.add('active');
   window.scrollTo(0, 0);
 }
-var HERO_IMG = 'Website.png';
 
- function renderHero() {
-  var h = $('hero');
-  if (HERO_IMG) {
-    var img = document.createElement('img');
-    img.src = HERO_IMG;
-    img.alt = 'Save the date';
-    h.innerHTML = '';
-    h.appendChild(img);
-  } else {
-    h.innerHTML = '<div class="hero-ph">🌸 💍 🌸</div>';
-  }
-} 
-
-renderHero();
 // ── Load seating plan from Google Sheets ──
 // ── Seating plan from Google Sheets ──
  
