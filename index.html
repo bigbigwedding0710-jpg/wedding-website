@@ -451,6 +451,9 @@ nav {
   .hero-names { font-size: 38px; }
   .tables-grid { grid-template-columns: 1fr; }
 }
+.hero { margin: 18px auto 6px; }
+.hero img { width: 100%; max-height: 360px; object-fit: contain; border-radius: 18px; display: block; }
+.hero-ph { font-size: 34px; letter-spacing: 10px; opacity: .85; padding: 8px 0; }
 
 </style>
 </head>
@@ -479,6 +482,7 @@ nav {
 <div class="page active" id="page-details">
   <div class="details-hero">
     <p class="hero-names">Rainkie &amp; Thomas</p>
+    <div class="hero" id="hero"></div>
     <p class="hero-names-cn">吳梁聯婚</p>
     <div class="hero-divider"><span></span><i>✦</i><span></span></div>
     <p class="hero-date">06 May 2028</p>
@@ -647,6 +651,21 @@ function showPage(name, btn) {
   window.scrollTo(0, 0);
 }
 
+
+var HERO_IMG = 'Website.png';        // 插圖：上傳圖片去GitHub後，寫檔名，例如 'save-the-date.jpg'
+
+function renderHero() {
+  var h = $('hero');
+  if (HERO_IMG) {
+    var img = document.createElement('img');
+    img.src = HERO_IMG;
+    img.alt = 'Save the date';
+    h.innerHTML = '';
+    h.appendChild(img);
+  } else {
+    h.innerHTML = '<div class="hero-ph">🌸 💍 🌸</div>';
+  }
+}
 // ── Load seating plan from Google Sheets ──
 // ── Seating plan from Google Sheets ──
  
@@ -782,7 +801,7 @@ function renderSeating() {
 }
 
 loadSeating();
-
+renderHero();
 </script>
 
 </body>
