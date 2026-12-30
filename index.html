@@ -655,17 +655,24 @@ function showPage(name, btn) {
 
 var HERO_IMG = 'Website.png';        // 插圖：上傳圖片去GitHub後，寫檔名，例如 'save-the-date.jpg'
 
+var HERO_IMG = './Website.png';
+
 function renderHero() {
-  var h = $('hero');
-  if (HERO_IMG) {
-    var img = document.createElement('img');
-    img.src = HERO_IMG;
-    img.alt = 'Save the date';
-    h.innerHTML = '';
-    h.appendChild(img);
-  } else {
-    h.innerHTML = '<div class="hero-ph">🌸 💍 🌸</div>';
-  }
+  var h = document.getElementById('hero');
+
+  if (!h) return;
+
+  var img = document.createElement('img');
+  img.src = HERO_IMG;
+  img.alt = 'Rainkie & Thomas Save the Date';
+
+  img.onerror = function() {
+    console.error('Image not found:', img.src);
+    h.innerHTML = '<p>🌸 Image could not be loaded 🌸</p>';
+  };
+
+  h.innerHTML = '';
+  h.appendChild(img);
 }
 // ── Load seating plan from Google Sheets ──
 // ── Seating plan from Google Sheets ──
